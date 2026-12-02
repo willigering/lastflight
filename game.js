@@ -436,7 +436,7 @@ function updateLanding(dt) {
       G.phase = 'exit'; G.landing = null; const pl = G.player; pl.dir = 1; pl.vis = 1; pl.lock = 1.2; pl.r = surfAt(P, a); pl.ang = a;
       G.stats.planets = G.planets.length; G.warned = {}; G.strandTimer = 0; G.weld.p = 0; G.weld.lock = false;
       P.modules = [{ type: 'hab' }]; P.landed = true;
-      toast('Gelandet auf ' + P.name + ' (' + sizeName(P.R0) + '). Wähle die nächste Route.', 'good', 5000);
+      toast('Gelandet auf ' + P.name + ' (' + sizeName(P.R0) + '). Bau weiter und starte neu.', 'good', 5000);
     }
   }
 }
