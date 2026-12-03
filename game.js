@@ -12,7 +12,7 @@ let G = null, overlay = 'menu', manual = false, lastT = 0, introPage = 0, hudT =
 const cam = { x: 0, y: 0, zoom: 1, shake: 0, snap: true, shift: 0 };
 const bg = { neb: makeNebula(1100, 700, 77), t1: makeStarTile(512, 90, 1, 2, '200,190,255'), t2: makeStarTile(512, 50, 2, 2, '230,220,255'), t3: makeStarTile(512, 22, 3, 3, '255,255,255'), c1: makeCloudTile(512, 31, ['150,60,220', '60,120,230', '220,70,170'], .34), c2: makeCloudTile(512, 57, ['60,170,200', '120,70,210', '230,110,90'], .26), cs: makeColorStarTile(512, 34, 9), gals: ['spiral', 'bar', 'ellip', 'edge', 'spiral', 'ellip'].map((k, i) => makeGalaxySprite(512, k, i + 1)) };
 const shoots = [];
-const VERSION = 'v0.14 · 03.12.2026';
+const VERSION = 'v0.15 · 03.12.2026';
 let lastRun = null;
 
 /* ---------- Raketenwerte ---------- */
@@ -768,11 +768,18 @@ function drawBg() {
   ctx.imageSmoothingEnabled = false;
   [[bg.t1, .05], [bg.t2, .11], [bg.t3, .2]].forEach(([t, f]) => {
     const sz = t.width * dpr, ox = -((cx * z * f * dpr) % sz + sz) % sz, oy = -((cy * z * f * dpr) % sz + sz) % sz;
-    ctx.globalAlpha = f < .1 ? .8 + .2 * Math.sin(animT * 1.3 + f * 40) : f < .15 ? .75 + .25 * Math.sin(animT * 2.1 + 3) : .7 + .3 * Math.sin(animT * 3.1 + 1);
+    ctx.globalAlpha = f < .1 ? .9 : f < .15 ? .85 : .8;
     for (let x = ox - sz; x < w; x += sz) for (let y = oy - sz; y < h; y += sz) ctx.drawImage(t, x, y, sz, sz);
     ctx.globalAlpha = 1;
   });
-  tile(bg.cs, .08, 1, .55 + .45 * Math.sin(animT * 1.7), 'source-over'); tile(bg.cs, .16, 1, .5 + .5 * Math.sin(animT * 2.6 + 2), 'source-over');
+  tile(bg.cs, .08, 1, .8, 'source-over'); tile(bg.cs, .16, 1, .75, 'source-over');
+  // einzelne blinkende Sterne (jeder mit eigenem Takt), die übrigen leuchten dauerhaft
+  if (!bg.tw) { const rr = mulberry32(555); bg.tw = Array.from({ length: 90 }, (_, i) => ({ u: rr(), v: rr(), ph: rr() * TAU, sp: 1.2 + rr() * 4.5, f: [.05, .11, .2][i % 3], big: i % 6 === 0, col: ['255,255,255', '200,220,255', '255,230,200'][i % 3] })); }
+  for (const q of bg.tw) {
+    const a = Math.pow(.5 + .5 * Math.sin(animT * q.sp + q.ph), 3), sx = ((q.u * w - cx * z * q.f * dpr) % w + w) % w, sy = ((q.v * h - cy * z * q.f * dpr) % h + h) % h, d = dpr;
+    ctx.fillStyle = `rgba(${q.col},${.15 + .85 * a})`; ctx.fillRect(sx, sy, 2 * d, 2 * d);
+    if (q.big && a > .2) { ctx.fillStyle = `rgba(${q.col},${.6 * a})`; ctx.fillRect(sx - 3 * d, sy + .5 * d, 8 * d, d); ctx.fillRect(sx + .5 * d, sy - 3 * d, d, 8 * d); }
+  }
   // Sternschnuppen
   if (Math.random() < .004 && shoots.length < 2) shoots.push({ x: Math.random() * w, y: Math.random() * h * .5, vx: (300 + Math.random() * 300) * dpr * (Math.random() < .5 ? 1 : -1), vy: (120 + Math.random() * 160) * dpr, t: 0 });
   for (let i = shoots.length - 1; i >= 0; i--) { const q = shoots[i]; q.t += 1 / 60; q.x += q.vx / 60; q.y += q.vy / 60; if (q.t > 1.1) { shoots.splice(i, 1); continue; }
