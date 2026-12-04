@@ -11,7 +11,7 @@ Steuerung: A/D oder Pfeile laufen bzw. drehen, Leertaste springen (am Boden; im 
 - Das Startgebiet („altes Sternenfeld“) entsteht wie bisher beim Laufbeginn. Darum herum wächst die Welt in Sektoren (14.000 km) endlos weiter: Jeder Sektor wird aus Startwert des Laufs + Sektorposition berechnet (`natSector`), genau einmal fertig erzeugt (`finSector`) und bleibt samt Abbauzustand im Lauf erhalten. Erzeugt wird rund um den Standort und entlang der Flugrichtung, höchstens ein Sektor pro Bild.
 - Mit dem Abstand vom Start werden Sonnensysteme und Meteoriten seltener und Systeme weiter – die typischen Sprünge werden länger.
 - Reichweitenmodell (`hopNeed`): Startverbrauch, Kurskorrektur (Wenden + Zielorbit), Beschleunigen, ggf. schnelle Teilstrecke mit Bremsen, Landereserve und Strombudget im Flug. Für jede Welt wird berechnet, was ein Spieler mit leeren Händen allein aus ihren Vorkommen vorbereiten kann (`prepOf`). Hat eine Etappe zu wenige machbare Weiterflugziele, entstehen deterministisch Brücken-Welten (`planBridges`); bei der Landung prüft ein Sicherheitsnetz (`ensureFromHere`), dass ein unbesuchtes Ziel erreichbar bleibt.
-- Jede Welt hat einen Mindestvorrat an Eis, Metall und Zellen; Handabbau ist überall möglich.
+- Jede Welt hat einen Mindestvorrat an Eis, Metall und Uran; Handabbau ist überall möglich.
 
 ## v0.29
 
@@ -34,6 +34,14 @@ Steuerung: A/D oder Pfeile laufen bzw. drehen, Leertaste springen (am Boden; im 
 - Abbau der Maschine (G halten) als Job mit der Bauanimation rückwärts; die Maschine ist erst danach im Gepäck.
 - Haufen: Brocken ploppen aus einem Schacht und stapeln sich pyramidenförmig; eigene Pixelform je Rohstoff (`PILE_SPR`). Beim Einsammeln fliegen sie zum Astronauten.
 - Schwerkraft je Welt (`gravOf`, 0,3–2,5 g, Rubra 1 g, aus Größe, Typ und Startwert): Sprunghöhe und -dauer, Squash/Stretch der Figur und das Stapelverhalten (zusätzlich Schwere je Rohstoff, `RES_W`). Rein Bewegung und Optik – Start, Treibstoff und Reichweitenmodell sind unverändert.
+
+## v0.34
+
+- **Forschung statt Bauen** (Taste B, per Maus/Touch bedienbar): Technologien mit Stufen (`RESEARCH`, `G.research`), gelten planetenübergreifend für den ganzen Lauf. Solarpanel (−20/−35/−48/−58/−65 % Strom an Land), Generator, Trinkwasser-Generator, Uran-Aufbereitung, Bohrtechnik (×1,3…2,5), Werkstatt I–III (Schiffsteile frei, Ausbaulimit +3/+5/+7). Kosten etwa ×2 je Stufe, höhere Stufen mit Gold/Seltenen Erden. Forschung läuft kurz am Landemodul; die Anlagen erscheinen bei jeder Landung von selbst (Stufen-Punkte darüber). Forschung ist optional: Weltgenerierung und Reichweitenprüfung rechnen ohne sie.
+- **Uran statt Zellen**: Anzeige, Icon (Brennstab mit Strahlungszeichen), grün leuchtende Pellets, Texte. Interner Schlüssel bleibt `cells`.
+- **Weniger, weiter entfernte Welten**: Startfeld 15–19 statt 47 Körper, Sektoren mit weniger Systemen/Meteoriten, Brücken weiter draußen, höchstens 2 Welten je System im Startfeld. Flug-Stromverbrauch 0,35/s (vorher 0,5), damit längere Etappen machbar sind.
+- **Weniger Vorkommen**: 3–5 je Welt (kleine Welten 3, mittlere 4), dafür ergiebiger.
+- **Basisbereich frei** (`setupBase`): Landeplatz nahe der Ankunft, Vorkommen werden deterministisch aus dem Bereich von Rakete, Landemodul und Anlagen geschoben.
 
 ## Debug/Test
 
