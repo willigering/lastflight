@@ -4,7 +4,7 @@ Endlos-Survivalspiel auf schrumpfenden Mini-Planeten: abbauen, eine modular wach
 
 Reines HTML5-Canvas/CSS/JavaScript, kein Backend, keine externen Dienste. `index.html` im Browser öffnen oder per statischem Webserver ausliefern.
 
-Steuerung: A/D oder Pfeile laufen bzw. drehen, Q Detektor, G Abbaumaschine aufstellen (halten: abbauen), E Stapel einsammeln / von Hand abbauen / tanken / versorgen, R halten Tank ausbauen, X halten Rumpf reparieren, F Start, Leertaste/W Schub, ▼/S Bremse, Esc Pause, M Karte. Touch-Tasten erscheinen automatisch.
+Steuerung: A/D oder Pfeile laufen bzw. drehen, Q Detektor, G Abbaumaschine aufstellen (halten: abbauen), E Stapel einsammeln / von Hand abbauen / tanken / versorgen / Antwort bestätigen, ↑/↓ bzw. W/S und 1–3 Antwort wählen, R halten Tank ausbauen, X halten Rumpf reparieren, F Start, Leertaste/W Schub, ▼/S Bremse, Esc Pause, M Karte. Touch-Tasten erscheinen automatisch.
 
 ## Welt (ab v0.28)
 
@@ -13,6 +13,13 @@ Steuerung: A/D oder Pfeile laufen bzw. drehen, Q Detektor, G Abbaumaschine aufst
 - Reichweitenmodell (`hopNeed`): Startverbrauch, Kurskorrektur (Wenden + Zielorbit), Beschleunigen, ggf. schnelle Teilstrecke mit Bremsen, Landereserve und Strombudget im Flug. Für jede Welt wird berechnet, was ein Spieler mit leeren Händen allein aus ihren Vorkommen vorbereiten kann (`prepOf`). Hat eine Etappe zu wenige machbare Weiterflugziele, entstehen deterministisch Brücken-Welten (`planBridges`); bei der Landung prüft ein Sicherheitsnetz (`ensureFromHere`), dass ein unbesuchtes Ziel erreichbar bleibt.
 - Jede Welt hat einen Mindestvorrat an Eis, Metall und Zellen; Handabbau ist überall möglich.
 
+## v0.29
+
+- **Solar-Ausleger** (Werkstatt, ersetzt die Solarzellen-Hülle, interner Schlüssel `sail`): lädt im Flug `solarGain()` = 2,2/s · min(1, (Kern·1,1 + 1.400)/Abstand), sanft auslaufend bis 9.000 km von der nächsten Sonne, danach 0. Der Flugverbrauch 0,5/s gilt immer.
+- Reichweitenmodell: `hopNeed(D, r, solarE)` rechnet die Solarladung nur ein, wenn sie übergeben wird. Die Weltgenerierung übergibt nie Solarladung (Garantie unverändert, Rechnung ohne Ausleger). Der Bodenhinweis rechnet mit Ausleger pro Ziel die Ladung entlang der geraden Strecke (`routeSolarE`, konservativ bei Tempo 165 und 80 %), höchstens 100 Strom. Die Reichweitenanzeige an der Rakete bleibt ohne Sonnennähe (Deckelung ~19.600 km) und nennt die Ausnahme.
+- **Rückmeldung** für jede Ressourcengewinnung: `gain(art, n, pos)` (Popup, Zähler-Aufleuchten, Ton, in Spielzeit gedrosselt); Dauerquellen (Tanken, Solarladung) gebündelt über `gainFlow`.
+- **Adventure-Dialog** statt Dialogfenster: `talk(titel, optionen, rückruf, { pause })`; Sprechzeile über dem Astronauten, Antwortzeilen unten.
+
 ## Debug/Test
 
-`window.LF` bietet u. a. `G`, `step`, `manual`, `newGame(seed)`, `tryLaunch`, `placeRig`, `hopNeed`, `reachFor`, `prepOf`, `natSector`, `finSector`, `routeTargets`, `predictCourse`, `onCourse`, `ensureFromHere`.
+`window.LF` bietet u. a. `G`, `step`, `manual`, `newGame(seed)`, `tryLaunch`, `placeRig`, `hopNeed`, `reachFor`, `prepOf`, `natSector`, `finSector`, `routeTargets`, `predictCourse`, `onCourse`, `ensureFromHere`, `solarGain`, `routeSolarE`, `gain`, `gainLog`, `talk`, `talkKey`, `talkAnswer`.
