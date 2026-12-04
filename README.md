@@ -4,7 +4,7 @@ Endlos-Survivalspiel auf schrumpfenden Mini-Planeten: abbauen, eine modular wach
 
 Reines HTML5-Canvas/CSS/JavaScript, kein Backend, keine externen Dienste. `index.html` im Browser öffnen oder per statischem Webserver ausliefern.
 
-Steuerung: A/D oder Pfeile laufen bzw. drehen, Leertaste springen (am Boden; im Flug Schub, im Dialog bestätigen), Q Detektor, G Abbaumaschine aufstellen (halten: abbauen), E von Hand abbauen / tanken / versorgen / Antwort bestätigen (Stapel werden beim Hinlaufen automatisch eingesammelt), ↑/↓ bzw. W/S und 1–3 Antwort wählen, R halten Tank ausbauen, X halten Rumpf reparieren, F Start, Leertaste/W Schub, ▼/S Bremse, Esc Pause, M Karte. Touch-Tasten erscheinen automatisch.
+Steuerung: A/D oder Pfeile laufen bzw. drehen, Leertaste springen (am Boden; im Flug Schub, im Dialog bestätigen), Q Detektor, G Abbaumaschine aufstellen (halten: abbauen), E von Hand abbauen / tanken / versorgen / Antwort bestätigen (Stapel werden beim Hinlaufen automatisch eingesammelt), ↑/↓ bzw. W/S und 1–3 Antwort wählen, R halten Tank ausbauen, X halten Rumpf reparieren, F Start, Leertaste/W Schub, ▼/S Bremse, Esc Pause, M Übersicht (nur im Flug). Touch-Tasten erscheinen automatisch.
 
 ## Welt (ab v0.28)
 
@@ -22,7 +22,7 @@ Steuerung: A/D oder Pfeile laufen bzw. drehen, Leertaste springen (am Boden; im 
 
 ## v0.31
 
-- Neues HUD im Sci-Fi-Stil (nur CSS, Inline-SVG und vorhandene Pixel-Icons, keine Bilddateien): Logo, Statuspanel (Rumpf/Strom/Wasser/Treibstoff, Abbau, Punkte), Navigation (Bauen, Karte, Flugbuch, Anleitung), Rohstoffleiste, Knöpfe Hilfe/Ton/Einstellungen/Menü, Missionsziele, Radar unten links (am Boden Planetenkarte), Aktionsleiste mit Kontexttitel, START-Knopf (nur bei Startbereitschaft; auf Touch-Geräten übernimmt die START-Taste).
+- Neues HUD im Sci-Fi-Stil (nur CSS, Inline-SVG und vorhandene Pixel-Icons, keine Bilddateien): Logo, Statuspanel (Rumpf/Strom/Wasser/Treibstoff, Abbau, Punkte), Navigation (Bauen, Flugbuch, Anleitung), Rohstoffleiste, Knöpfe Hilfe/Ton/Einstellungen/Menü, Missionsziele, Radar unten links (am Boden Planetenkarte), Aktionsleiste mit Kontexttitel, START-Knopf (nur bei Startbereitschaft; auf Touch-Geräten übernimmt die START-Taste).
 - HUD schreibt nur bei Änderung ins DOM (`setT/setH/setC/setW`), Aktualisierung 20× pro Sekunde.
 - Fundstellen-Schild (`drawDepCallout`): Panel mit Ressourcen-Icon, Restmenge und Fortschrittsbalken; wählt den ersten freien Platz, der weder Astronaut noch HUD-Panels überdeckt.
 - Stapel werden beim Hinlaufen automatisch eingesammelt (Reichweite 30 um den Stapel).
