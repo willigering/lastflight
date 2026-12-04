@@ -4,7 +4,7 @@ Endlos-Survivalspiel auf schrumpfenden Mini-Planeten: abbauen, eine modular wach
 
 Reines HTML5-Canvas/CSS/JavaScript, kein Backend, keine externen Dienste. `index.html` im Browser öffnen oder per statischem Webserver ausliefern.
 
-Steuerung: A/D oder Pfeile laufen bzw. drehen, Q Detektor, G Abbaumaschine aufstellen (halten: abbauen), E Stapel einsammeln / von Hand abbauen / tanken / versorgen / Antwort bestätigen, ↑/↓ bzw. W/S und 1–3 Antwort wählen, R halten Tank ausbauen, X halten Rumpf reparieren, F Start, Leertaste/W Schub, ▼/S Bremse, Esc Pause, M Karte. Touch-Tasten erscheinen automatisch.
+Steuerung: A/D oder Pfeile laufen bzw. drehen, Q Detektor, G Abbaumaschine aufstellen (halten: abbauen), E von Hand abbauen / tanken / versorgen / Antwort bestätigen (Stapel werden beim Hinlaufen automatisch eingesammelt), ↑/↓ bzw. W/S und 1–3 Antwort wählen, R halten Tank ausbauen, X halten Rumpf reparieren, F Start, Leertaste/W Schub, ▼/S Bremse, Esc Pause, M Karte. Touch-Tasten erscheinen automatisch.
 
 ## Welt (ab v0.28)
 
@@ -19,6 +19,14 @@ Steuerung: A/D oder Pfeile laufen bzw. drehen, Q Detektor, G Abbaumaschine aufst
 - Reichweitenmodell: `hopNeed(D, r, solarE)` rechnet die Solarladung nur ein, wenn sie übergeben wird. Die Weltgenerierung übergibt nie Solarladung (Garantie unverändert, Rechnung ohne Ausleger). Der Bodenhinweis rechnet mit Ausleger pro Ziel die Ladung entlang der geraden Strecke (`routeSolarE`, konservativ bei Tempo 165 und 80 %), höchstens 100 Strom. Die Reichweitenanzeige an der Rakete bleibt ohne Sonnennähe (Deckelung ~19.600 km) und nennt die Ausnahme.
 - **Rückmeldung** für jede Ressourcengewinnung: `gain(art, n, pos)` (Popup, Zähler-Aufleuchten, Ton, in Spielzeit gedrosselt); Dauerquellen (Tanken, Solarladung) gebündelt über `gainFlow`.
 - **Adventure-Dialog** statt Dialogfenster: `talk(titel, optionen, rückruf, { pause })`; Sprechzeile über dem Astronauten, Antwortzeilen unten.
+
+## v0.31
+
+- Neues HUD im Sci-Fi-Stil (nur CSS, Inline-SVG und vorhandene Pixel-Icons, keine Bilddateien): Logo, Statuspanel (Rumpf/Strom/Wasser/Treibstoff, Abbau, Punkte), Navigation (Bauen, Karte, Flugbuch, Anleitung), Rohstoffleiste, Knöpfe Hilfe/Ton/Einstellungen/Menü, Missionsziele, Radar unten links (am Boden Planetenkarte), Aktionsleiste mit Kontexttitel, START-Knopf (nur bei Startbereitschaft; auf Touch-Geräten übernimmt die START-Taste).
+- HUD schreibt nur bei Änderung ins DOM (`setT/setH/setC/setW`), Aktualisierung 20× pro Sekunde.
+- Fundstellen-Schild (`drawDepCallout`): Panel mit Ressourcen-Icon, Restmenge und Fortschrittsbalken; wählt den ersten freien Platz, der weder Astronaut noch HUD-Panels überdeckt.
+- Stapel werden beim Hinlaufen automatisch eingesammelt (Reichweite 30 um den Stapel).
+- Responsiv: Desktop 1280×720 bis 1920×1080, Mobil hoch/quer; Panels verkleinern bzw. klappen zusammen, Safe-Area wird beachtet.
 
 ## Debug/Test
 
