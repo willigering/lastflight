@@ -4,7 +4,7 @@ Endlos-Survivalspiel auf schrumpfenden Mini-Planeten: abbauen, eine modular wach
 
 Reines HTML5-Canvas/CSS/JavaScript, kein Backend, keine externen Dienste. `index.html` im Browser öffnen oder per statischem Webserver ausliefern.
 
-Steuerung: A/D oder Pfeile laufen bzw. drehen, Q Detektor, G Abbaumaschine aufstellen (halten: abbauen), E von Hand abbauen / tanken / versorgen / Antwort bestätigen (Stapel werden beim Hinlaufen automatisch eingesammelt), ↑/↓ bzw. W/S und 1–3 Antwort wählen, R halten Tank ausbauen, X halten Rumpf reparieren, F Start, Leertaste/W Schub, ▼/S Bremse, Esc Pause, M Karte. Touch-Tasten erscheinen automatisch.
+Steuerung: A/D oder Pfeile laufen bzw. drehen, Leertaste springen (am Boden; im Flug Schub, im Dialog bestätigen), Q Detektor, G Abbaumaschine aufstellen (halten: abbauen), E von Hand abbauen / tanken / versorgen / Antwort bestätigen (Stapel werden beim Hinlaufen automatisch eingesammelt), ↑/↓ bzw. W/S und 1–3 Antwort wählen, R halten Tank ausbauen, X halten Rumpf reparieren, F Start, Leertaste/W Schub, ▼/S Bremse, Esc Pause, M Karte. Touch-Tasten erscheinen automatisch.
 
 ## Welt (ab v0.28)
 
@@ -27,6 +27,13 @@ Steuerung: A/D oder Pfeile laufen bzw. drehen, Q Detektor, G Abbaumaschine aufst
 - Fundstellen-Schild (`drawDepCallout`): Panel mit Ressourcen-Icon, Restmenge und Fortschrittsbalken; wählt den ersten freien Platz, der weder Astronaut noch HUD-Panels überdeckt.
 - Stapel werden beim Hinlaufen automatisch eingesammelt (Reichweite 30 um den Stapel).
 - Responsiv: Desktop 1280×720 bis 1920×1080, Mobil hoch/quer; Panels verkleinern bzw. klappen zusammen, Safe-Area wird beachtet.
+
+## v0.32
+
+- Fähnchen: Der Detektor setzt an jeder gefundenen Lagerstätte ein dauerhaftes Fähnchen (Farbe + Rohstoff-Symbol). Bekannte Fundstellen gelten ohne Detektor (Maschine aufstellen, Handabbau). Der Detektor sucht nur noch unbekannte Vorkommen. Steht eine Maschine dort, ersetzt sie das Fähnchen; ist das Vorkommen leer, ist es ausgeblichen.
+- Abbau der Maschine (G halten) als Job mit der Bauanimation rückwärts; die Maschine ist erst danach im Gepäck.
+- Haufen: Brocken ploppen aus einem Schacht und stapeln sich pyramidenförmig; eigene Pixelform je Rohstoff (`PILE_SPR`). Beim Einsammeln fliegen sie zum Astronauten.
+- Schwerkraft je Welt (`gravOf`, 0,3–2,5 g, Rubra 1 g, aus Größe, Typ und Startwert): Sprunghöhe und -dauer, Squash/Stretch der Figur und das Stapelverhalten (zusätzlich Schwere je Rohstoff, `RES_W`). Rein Bewegung und Optik – Start, Treibstoff und Reichweitenmodell sind unverändert.
 
 ## Debug/Test
 
