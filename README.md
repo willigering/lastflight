@@ -43,6 +43,10 @@ Steuerung: A/D oder Pfeile laufen bzw. drehen, Leertaste springen (am Boden; im 
 - **Weniger Vorkommen**: 3–5 je Welt (kleine Welten 3, mittlere 4), dafür ergiebiger.
 - **Basisbereich frei** (`setupBase`): Landeplatz nahe der Ankunft, Vorkommen werden deterministisch aus dem Bereich von Rakete, Landemodul und Anlagen geschoben.
 
+## v0.35
+
+- Langsamer Auszoom bis ins Hauptmenü bei allen Enden im freien All: im All verloren (Tank oder Strom leer), in der Sonne verglüht (nach der Explosion), vom Schwarzen Loch zerrissen, Rumpfbruch im Meteoritenhagel. Trümmer und Glut klingen dabei ab. Enden an oder auf Planeten (Absturz, Stranden, Strom am Boden leer) bleiben ohne Auszoom.
+
 ## Debug/Test
 
 `window.LF` bietet u. a. `G`, `step`, `manual`, `newGame(seed)`, `tryLaunch`, `placeRig`, `hopNeed`, `reachFor`, `prepOf`, `natSector`, `finSector`, `routeTargets`, `predictCourse`, `onCourse`, `ensureFromHere`, `solarGain`, `routeSolarE`, `gain`, `gainLog`, `talk`, `talkKey`, `talkAnswer`.
