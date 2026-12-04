@@ -47,6 +47,12 @@ Steuerung: A/D oder Pfeile laufen bzw. drehen, Leertaste springen (am Boden; im 
 
 - Langsamer Auszoom bis ins Hauptmenü bei allen Enden im freien All: im All verloren (Tank oder Strom leer), in der Sonne verglüht (nach der Explosion), vom Schwarzen Loch zerrissen, Rumpfbruch im Meteoritenhagel. Trümmer und Glut klingen dabei ab. Enden an oder auf Planeten (Absturz, Stranden, Strom am Boden leer) bleiben ohne Auszoom.
 
+## v0.36
+
+- **Startfeuer und Rauch** aus der Startdemo: tropfenförmige Pixel-Flamme in Schichten (orange → gelb → weiß, Kern hellblau) mit Schockdiamanten in Bodennähe, Leuchten auf Boden und Rakete, Zündblitz mit Seitendüsen, weiße Dampfwalzen entlang der Planetenkrümmung, heller Abgasstrahl und Glutfunken. Partikel sind planetenlokal (`G.fx`, Typen dust/jet/trail/ember, höchstens 180) und werden in einen niedrig aufgelösten Puffer gezeichnet und ohne Glättung hochskaliert. Schwerkraft wirkt: niedrige g = große, steigende Wolken, hohe g = flache, bodennahe. Kamera: Nahaufnahme beim Zünden, dann Übergang zur Flugkamera.
+- **Spiel läuft weiter** am Boden, solange Forschung oder (im Spiel geöffnet) Flugbuch/Anleitung offen sind; Hinweis „Spiel läuft weiter“. Pause (Esc, Fensterwechsel) hält weiter an. Wird der Strom kritisch oder droht Stranden, schließt sich das Menü mit Warnung.
+- **Sprungpose**: in der Luft kein Laufzyklus mehr, sondern eigene Posen (`rise` Beine angezogen, `apex`, `fall` Beine gestreckt, `land` in die Knie, `pl.pose` zum Testen). Horizontaler Schwung bleibt erhalten (`pl.jv`), A/D lenken in der Luft nur leicht; nach der Landung geht es direkt in den Laufzyklus.
+
 ## Debug/Test
 
 `window.LF` bietet u. a. `G`, `step`, `manual`, `newGame(seed)`, `tryLaunch`, `placeRig`, `hopNeed`, `reachFor`, `prepOf`, `natSector`, `finSector`, `routeTargets`, `predictCourse`, `onCourse`, `ensureFromHere`, `solarGain`, `routeSolarE`, `gain`, `gainLog`, `talk`, `talkKey`, `talkAnswer`.
